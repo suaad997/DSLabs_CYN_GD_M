@@ -11,7 +11,13 @@ public int size(){
 public boolean isEmpty(){
         return size()==0;
     }
-
+public void addFirst(E data){
+    Node<E> newNode= new Node(data,head);
+    head=newNode;
+    if(isEmpty())
+        tail=head;
+    size++;
+}
 
 
 

@@ -4,13 +4,13 @@ public class CircularLinkedList<E> {
   private Node<E> tail=null;
   private int size=0;
 
-  public int size(){
+public int size(){
       return size;
   }
-  public boolean isEmpty(){
+public boolean isEmpty(){
       return size()==0;
   }
-  public void addFirst(E data){
+public void addFirst(E data){
       if(isEmpty()){
           Node<E> newNode=new Node(data,null);
           tail=newNode;
@@ -22,8 +22,46 @@ public class CircularLinkedList<E> {
       }
       size++;
   }
+public void addLast(E data){
+      addFirst(data);
+      tail=tail.getNext();
+  }
+public E getFirst(){
+      if (isEmpty())return null;
+      return tail.getNext().getData();
+}
+public E getLast(){
+        if (isEmpty())return null;
+        return tail.getData();
+    }
+public void rotate(){
+    if (tail!=null){
+     tail=tail.getNext();
+
+    }
+}
+public E removeFirst(){
+    if (isEmpty())return null;
+    E delete=tail.getNext().getData();
+    if(tail==tail.getNext())
+        tail=null;
+    else {
+        tail.setNext(tail.getNext().getNext());
+    }
+    size--;
+  return delete;
+}
+public void diplay(){
+    if (isEmpty())return;
+    Node<E> temp=tail.getNext();
+    do{
+        System.out.print(temp.getData()+"-->");
+        temp=temp.getNext();
+    }while (temp!=tail.getNext());
+    System.out.println("go first "+temp.getData());
 
 
+}
  class Node<E> {
      private E data;
      private Node<E> next;

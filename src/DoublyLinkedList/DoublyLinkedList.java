@@ -3,12 +3,18 @@ package DoublyLinkedList;
 public class DoublyLinkedList<E> {
 private Node<E> header;
 private Node<E> trailer;
-
+private int size=0;
 public DoublyLinkedList() {
     header=new Node(null,null,null);
     trailer=new Node(header,null,null);
     header.setNext(trailer);
     }
+public int size(){
+    return size;
+}
+public boolean isEmpty(){
+    return size()==0;
+}
 
 class Node<E>{
     private Node<E> prev;

@@ -15,6 +15,41 @@ public int size(){
 public boolean isEmpty(){
     return size()==0;
 }
+private void addBetween (Node<E> p, E data, Node<E>n){
+    Node<E> newNode=new Node(p,data,n);
+    p.setNext(newNode);
+    n.setPrev(newNode);
+    size++;
+}
+public void addFirst(E data){
+    addBetween(header,data,header.getNext());
+}
+public void addLast(E data){
+        addBetween(trailer.getPrev(),data,trailer);
+    }
+private E  remove(Node<E> deletedNode){
+    if (isEmpty())return null;
+    E delete= deletedNode.getData();
+    Node<E> p=deletedNode.getPrev();
+    Node<E> n=deletedNode.getNext();
+    p.setNext(n);
+    n.setPrev(p);
+    size--;
+    return delete;
+}
+public E removeFirst(){
+    return remove(header.getNext());
+}
+public E removeLast(){
+        return remove(trailer.getPrev());
+    }
+public E getFirst(){
+    return header.getNext().getData();
+}
+public E getLast(){
+        return trailer.getPrev().getData();
+    }
+
 
 class Node<E>{
     private Node<E> prev;
